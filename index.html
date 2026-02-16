@@ -81,98 +81,10 @@
         <h2 class="section-title">Newest Arrivals</h2>
       </div>
 
-      <div class="grid md-grid-cols-2 lg-grid-cols-3">
-        <!-- Card 1 -->
-        <div class="bike-card fade-in">
-          <div class="image-container">
-            <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=2600&auto=format&fit=crop" alt="Ducati">
-            <div class="card-overlay">
-              <span class="stock-badge">IN STOCK</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="flex justify-between items-center mb-2">
-              <h3 class="card-title">Panigale V4 S</h3>
-              <span class="card-price">$28,900</span>
-            </div>
-            <p class="card-info">2024 • Ducati • 0 miles</p>
-            <div class="spec-grid">
-              <div class="spec-item">
-                <div class="spec-label">Power</div>
-                <div class="spec-value">214 HP</div>
-              </div>
-              <div class="spec-item" style="border-left: 1px solid var(--zinc-800);">
-                <div class="spec-label">Engine</div>
-                <div class="spec-value">1103 cc</div>
-              </div>
-              <div class="spec-item" style="border-left: 1px solid var(--zinc-800);">
-                <div class="spec-label">Top Speed</div>
-                <div class="spec-value">186 mph</div>
-              </div>
-            </div>
-            <button class="view-btn">View Configuration</button>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="bike-card fade-in" style="animation-delay: 0.1s;">
-          <div class="image-container">
-            <img src="https://images.unsplash.com/photo-1622185135505-2d795043906a?q=80&w=2600&auto=format&fit=crop" alt="BMW">
-            <div class="card-overlay">
-              <span class="stock-badge">LIMITED</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="flex justify-between items-center mb-2">
-              <h3 class="card-title">BMW S1000RR</h3>
-              <span class="card-price">$31,500</span>
-            </div>
-            <p class="card-info">2024 • M-Sport • New</p>
-            <div class="spec-grid">
-              <div class="spec-item">
-                <div class="spec-label">Power</div>
-                <div class="spec-value">205 HP</div>
-              </div>
-              <div class="spec-item" style="border-left: 1px solid var(--zinc-800);">
-                <div class="spec-label">Engine</div>
-                <div class="spec-value">999 cc</div>
-              </div>
-              <div class="spec-item" style="border-left: 1px solid var(--zinc-800);">
-                <div class="spec-label">Top Speed</div>
-                <div class="spec-value">188 mph</div>
-              </div>
-            </div>
-            <button class="view-btn">View Configuration</button>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="bike-card fade-in" style="animation-delay: 0.2s;">
-          <div class="image-container">
-            <img src="https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?q=80&w=2600&auto=format&fit=crop" alt="Yamaha">
-          </div>
-          <div class="card-body">
-            <div class="flex justify-between items-center mb-2">
-              <h3 class="card-title">Yamaha R1M</h3>
-              <span class="card-price">$26,200</span>
-            </div>
-            <p class="card-info">2023 • Carbon Edition • 1.2k mi</p>
-            <div class="spec-grid">
-              <div class="spec-item">
-                <div class="spec-label">Power</div>
-                <div class="spec-value">198 HP</div>
-              </div>
-              <div class="spec-item" style="border-left: 1px solid var(--zinc-800);">
-                <div class="spec-label">Engine</div>
-                <div class="spec-value">998 cc</div>
-              </div>
-              <div class="spec-item" style="border-left: 1px solid var(--zinc-800);">
-                <div class="spec-label">Top Speed</div>
-                <div class="spec-value">186 mph</div>
-              </div>
-            </div>
-            <button class="view-btn">View Configuration</button>
-          </div>
+      <div id="bike-grid" class="grid md-grid-cols-2 lg-grid-cols-3">
+        <!-- Bikes will be dynamically injected here via app.js -->
+        <div class="flex justify-center items-center" style="grid-column: 1/-1; padding: 100px 0;">
+           <iconify-icon icon="lucide:loader-2" class="animate-spin" width="32" style="color: var(--accent);"></iconify-icon>
         </div>
       </div>
     </section>
@@ -186,19 +98,19 @@
         </div>
         <div class="gallery-grid">
           <div class="gallery-card fade-in" style="aspect-ratio: 1/1;">
-            <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1000&auto=format&fit=crop">
+            <img src="images/bike1.jpg">
             <div class="gallery-hover"><iconify-icon icon="lucide:plus" width="32" style="color: white;"></iconify-icon></div>
           </div>
           <div class="gallery-card fade-in" style="aspect-ratio: 1/1; animation-delay: 0.1s;">
-            <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?q=80&w=1000&auto=format&fit=crop">
+            <img src="images/bike2.jpg">
             <div class="gallery-hover"><iconify-icon icon="lucide:plus" width="32" style="color: white;"></iconify-icon></div>
           </div>
           <div class="gallery-card fade-in" style="aspect-ratio: 1/1; animation-delay: 0.2s;">
-            <img src="https://images.unsplash.com/photo-1449491023202-39bd3c94e0b5?q=80&w=1000&auto=format&fit=crop">
+            <img src="images/bike3.jpg">
             <div class="gallery-hover"><iconify-icon icon="lucide:plus" width="32" style="color: white;"></iconify-icon></div>
           </div>
           <div class="gallery-card fade-in" style="aspect-ratio: 1/1; animation-delay: 0.3s;">
-            <img src="https://images.unsplash.com/photo-1609630875171-b1321337ee65?q=80&w=1000&auto=format&fit=crop">
+            <img src="images/bike4.jpg">
             <div class="gallery-hover"><iconify-icon icon="lucide:plus" width="32" style="color: white;"></iconify-icon></div>
           </div>
         </div>
