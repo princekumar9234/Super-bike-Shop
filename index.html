@@ -3,67 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CORSA | Superbike Agency</title>
+    <title>CORSA | Engineered Perfection</title>
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
     <link rel="stylesheet" href="style.css">
     <script src="app.js"></script>
   </head>
   <body>
     <!-- Navigation -->
-    <nav class="glass-panel">
-      <div class="container nav-content flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <iconify-icon
-            icon="lucide:bike"
-            class="indigo-icon"
-            style="color: var(--indigo-500); font-size: 1.5rem;"
-            stroke-width="1.5"
-          ></iconify-icon>
-          <span class="logo-text">CORSA</span>
-        </div>
+    <nav id="navbar">
+      <div class="container flex items-center justify-between">
+        <a href="#" class="logo">
+          <iconify-icon icon="lucide:bike" width="32"></iconify-icon>
+          <span>CORSA</span>
+        </a>
 
-        <div class="hidden md-flex items-center gap-8 nav-links">
-          <a href="#">Inventory</a>
-          <a href="#">Services</a>
-          <a href="#">Financing</a>
-          <a href="#">Track Days</a>
-        </div>
+        <ul class="nav-links">
+          <li><a href="#inventory">Inventory</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#financing">Financing</a></li>
+          <li><a href="#track">Track Days</a></li>
+        </ul>
 
-        <div class="nav-actions">
-          <button class="hidden md-flex login-btn" style="background: none; border: none; color: var(--zinc-500); font-size: 0.75rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
-            <iconify-icon icon="lucide:user" width="16" stroke-width="1.5"></iconify-icon>
-            Log in
+        <div class="flex items-center gap-4">
+          <button class="btn btn-secondary md-hidden" id="mobile-menu-btn" style="padding: 0.5rem; border-radius: 50%;">
+            <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
           </button>
-          <button class="btn-pill">Book Ride</button>
-          <button id="mobile-menu-btn" class="md-hidden" style="background: none; border: none; color: var(--zinc-100); cursor: pointer; padding: 0.25rem; display: flex;">
-             <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
-          </button>
+          <a href="#" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.8rem;">Book Ride</a>
         </div>
       </div>
       
-      <!-- Mobile Menu Tray -->
-      <div id="mobile-menu" class="hidden" style="position: absolute; top: 4rem; left: 0; width: 100%; background: rgba(9, 9, 11, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--zinc-900); padding: 1.5rem;">
-        <div class="flex flex-col gap-6" style="font-size: 0.875rem; font-weight: 500;">
-           <a href="#" style="color: var(--zinc-400); text-decoration: none;">Inventory</a>
-           <a href="#" style="color: var(--zinc-400); text-decoration: none;">Services</a>
-           <a href="#" style="color: var(--zinc-400); text-decoration: none;">Financing</a>
-           <a href="#" style="color: var(--zinc-400); text-decoration: none;">Track Days</a>
-           <hr style="border: none; border-top: 1px solid var(--zinc-900);">
-           <button style="background: none; border: none; color: var(--zinc-100); display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-              <iconify-icon icon="lucide:user" width="18"></iconify-icon>
-              Account
-           </button>
-        </div>
+      <!-- Mobile Menu (Hidden) -->
+      <div id="mobile-menu" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--bg-main); z-index: 2000; padding: 100px 40px;">
+        <button id="close-menu" style="position: absolute; top: 30px; right: 30px; background: none; border: none; color: white;">
+          <iconify-icon icon="lucide:x" width="32"></iconify-icon>
+        </button>
+        <ul class="flex-col flex gap-8" style="list-style: none;">
+          <li><a href="#inventory" style="font-size: 2rem; color: white; text-decoration: none; font-weight: 800;">Inventory</a></li>
+          <li><a href="#services" style="font-size: 2rem; color: white; text-decoration: none; font-weight: 800;">Services</a></li>
+          <li><a href="#financing" style="font-size: 2rem; color: white; text-decoration: none; font-weight: 800;">Financing</a></li>
+          <li><a href="#track" style="font-size: 2rem; color: white; text-decoration: none; font-weight: 800;">Track Days</a></li>
+        </ul>
       </div>
     </nav>
 
     <!-- Hero Section -->
     <header class="hero">
       <div class="hero-glow"></div>
-      <div class="container">
+      <div class="container fade-in">
         <div class="hero-badge">
-          <span class="status-dot"></span>
-          <span>Premium Selection: 148 Superbikes Available</span>
+          <span class="dot"></span>
+          <span>148 Superbikes Available Today</span>
         </div>
 
         <h1 class="hero-title">
@@ -72,221 +61,145 @@
         </h1>
 
         <p class="hero-subtitle">
-          The premium agency for high-performance motorcycles. Powered by
-          real-time telemetry and a curated global inventory.
+          Experience the ultimate in high-performance motorcycles. Our curated collection represents the pinnacle of engineering and speed.
         </p>
 
-        <div class="flex-col sm-flex-row flex items-center justify-center gap-4">
-          <button class="btn btn-primary" style="width: 100%; max-width: 200px; gap: 0.5rem;">
+        <div class="flex flex-col md-flex-row items-center justify-center gap-6">
+          <a href="#inventory" class="btn btn-primary">
             Browse Inventory
-            <iconify-icon icon="lucide:arrow-right" width="16" stroke-width="1.5"></iconify-icon>
-          </button>
-          <button class="btn btn-secondary" style="width: 100%; max-width: 200px;">
-            Sell Your Bike
-          </button>
+            <iconify-icon icon="lucide:arrow-right" width="20"></iconify-icon>
+          </a>
+          <a href="#" class="btn btn-secondary">Sell Your Bike</a>
         </div>
       </div>
     </header>
 
-    <!-- Filter & Search Section -->
-    <section class="sticky-filter">
-      <div class="container">
-        <div class="flex-col md-flex-row flex gap-4 items-center justify-between">
-          <div class="search-box">
-            <iconify-icon
-              icon="lucide:search"
-              style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--zinc-500);"
-              width="18"
-              stroke-width="1.5"
-            ></iconify-icon>
-            <input
-              type="text"
-              placeholder="Search by model, brand, or VIN..."
-              class="search-input"
-            />
-          </div>
-
-          <div class="flex gap-2" style="max-width: 100%; overflow-x: auto; padding-bottom: 0.25rem;">
-            <button class="filter-btn">
-              Brand: All
-              <iconify-icon icon="lucide:chevron-down" width="14"></iconify-icon>
-            </button>
-            <button class="filter-btn">
-              Price Range
-              <iconify-icon icon="lucide:chevron-down" width="14"></iconify-icon>
-            </button>
-            <button class="filter-btn">
-              Year: All
-              <iconify-icon icon="lucide:chevron-down" width="14"></iconify-icon>
-            </button>
-            <button style="background: none; border: none; color: var(--zinc-500); cursor: pointer; margin-left: auto;">
-              <iconify-icon icon="lucide:filter" width="18"></iconify-icon>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Main Content: Grid -->
-    <main class="container" style="padding: 3rem 1.5rem;">
-      <div class="section-header">
-        <h2 class="section-title">Featured Arrivals</h2>
-        <div style="font-size: 0.75rem; color: var(--zinc-500); font-family: monospace;">Curated Collection</div>
+    <!-- Inventory Section -->
+    <section id="inventory" class="container">
+      <div class="section-heading fade-in">
+        <p class="section-label">Inventory</p>
+        <h2 class="section-title">Newest Arrivals</h2>
       </div>
 
       <div class="grid md-grid-cols-2 lg-grid-cols-3">
-        <!-- Card 1: Ducati -->
-        <div class="bike-card animate-fade-in-up">
-          <div class="card-image-wrapper">
+        <!-- Card 1 -->
+        <div class="bike-card fade-in">
+          <div class="image-container">
             <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=2600&auto=format&fit=crop" alt="Ducati">
-            <div class="badge">IN STOCK</div>
+            <div class="card-overlay">
+              <span class="stock-badge">IN STOCK</span>
+            </div>
           </div>
-          <div class="card-content">
-            <div class="flex justify-between" style="align-items: flex-start; margin-bottom: 0.5rem;">
-              <div>
-                <h3 class="card-title">Ducati Panigale V4</h3>
-                <p class="card-meta">2023 • 1,200 miles</p>
-              </div>
-              <span class="card-price">$24,500</span>
+          <div class="card-body">
+            <div class="flex justify-between items-center mb-2">
+              <h3 class="card-title">Panigale V4 S</h3>
+              <span class="card-price">$28,900</span>
             </div>
-            <div class="card-stats">
-              <div class="stat-item">
-                <div class="stat-label">Power</div>
-                <div class="stat-value">214 HP</div>
+            <p class="card-info">2024 • Ducati • 0 miles</p>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <div class="spec-label">Power</div>
+                <div class="spec-value">214 HP</div>
               </div>
-              <div class="stat-item" style="border-left: 1px solid rgba(39, 39, 42, 0.3);">
-                <div class="stat-label">Engine</div>
-                <div class="stat-value">1103 cc</div>
+              <div class="spec-item" style="border-left: 1px solid var(--zinc-800);">
+                <div class="spec-label">Engine</div>
+                <div class="spec-value">1103 cc</div>
               </div>
-              <div class="stat-item" style="border-left: 1px solid rgba(39, 39, 42, 0.3);">
-                <div class="stat-label">0-60</div>
-                <div class="stat-value">3.1s</div>
+              <div class="spec-item" style="border-left: 1px solid var(--zinc-800);">
+                <div class="spec-label">Top Speed</div>
+                <div class="spec-value">186 mph</div>
               </div>
             </div>
-            <button class="card-btn">View Details</button>
+            <button class="view-btn">View Configuration</button>
           </div>
         </div>
 
-        <!-- Card 2: BMW -->
-        <div class="bike-card animate-fade-in-up" style="animation-delay: 0.1s;">
-          <div class="card-image-wrapper">
+        <!-- Card 2 -->
+        <div class="bike-card fade-in" style="animation-delay: 0.1s;">
+          <div class="image-container">
             <img src="https://images.unsplash.com/photo-1622185135505-2d795043906a?q=80&w=2600&auto=format&fit=crop" alt="BMW">
+            <div class="card-overlay">
+              <span class="stock-badge">LIMITED</span>
+            </div>
           </div>
-          <div class="card-content">
-            <div class="flex justify-between" style="align-items: flex-start; margin-bottom: 0.5rem;">
-              <div>
-                <h3 class="card-title">BMW S1000RR M</h3>
-                <p class="card-meta">2024 • New</p>
-              </div>
-              <span class="card-price">$32,900</span>
+          <div class="card-body">
+            <div class="flex justify-between items-center mb-2">
+              <h3 class="card-title">BMW S1000RR</h3>
+              <span class="card-price">$31,500</span>
             </div>
-            <div class="card-stats">
-              <div class="stat-item">
-                <div class="stat-label">Power</div>
-                <div class="stat-value">205 HP</div>
+            <p class="card-info">2024 • M-Sport • New</p>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <div class="spec-label">Power</div>
+                <div class="spec-value">205 HP</div>
               </div>
-              <div class="stat-item" style="border-left: 1px solid rgba(39, 39, 42, 0.3);">
-                <div class="stat-label">Engine</div>
-                <div class="stat-value">999 cc</div>
+              <div class="spec-item" style="border-left: 1px solid var(--zinc-800);">
+                <div class="spec-label">Engine</div>
+                <div class="spec-value">999 cc</div>
               </div>
-              <div class="stat-item" style="border-left: 1px solid rgba(39, 39, 42, 0.3);">
-                <div class="stat-label">0-60</div>
-                <div class="stat-value">2.9s</div>
+              <div class="spec-item" style="border-left: 1px solid var(--zinc-800);">
+                <div class="spec-label">Top Speed</div>
+                <div class="spec-value">188 mph</div>
               </div>
             </div>
-            <button class="card-btn">View Details</button>
+            <button class="view-btn">View Configuration</button>
           </div>
         </div>
 
-        <!-- Card 3: Yamaha -->
-        <div class="bike-card animate-fade-in-up" style="animation-delay: 0.2s;">
-          <div class="card-image-wrapper">
+        <!-- Card 3 -->
+        <div class="bike-card fade-in" style="animation-delay: 0.2s;">
+          <div class="image-container">
             <img src="https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?q=80&w=2600&auto=format&fit=crop" alt="Yamaha">
-            <div class="badge" style="background: rgba(239, 68, 68, 0.1); color: #f87171; border-color: rgba(239, 68, 68, 0.2);">RESERVED</div>
           </div>
-          <div class="card-content">
-            <div class="flex justify-between" style="align-items: flex-start; margin-bottom: 0.5rem;">
-              <div>
-                <h3 class="card-title">Yamaha R1M</h3>
-                <p class="card-meta">2022 • 4,500 miles</p>
-              </div>
-              <span class="card-price">$19,800</span>
+          <div class="card-body">
+            <div class="flex justify-between items-center mb-2">
+              <h3 class="card-title">Yamaha R1M</h3>
+              <span class="card-price">$26,200</span>
             </div>
-            <div class="card-stats">
-              <div class="stat-item">
-                <div class="stat-label">Power</div>
-                <div class="stat-value">198 HP</div>
+            <p class="card-info">2023 • Carbon Edition • 1.2k mi</p>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <div class="spec-label">Power</div>
+                <div class="spec-value">198 HP</div>
               </div>
-              <div class="stat-item" style="border-left: 1px solid rgba(39, 39, 42, 0.3);">
-                <div class="stat-label">Engine</div>
-                <div class="stat-value">998 cc</div>
+              <div class="spec-item" style="border-left: 1px solid var(--zinc-800);">
+                <div class="spec-label">Engine</div>
+                <div class="spec-value">998 cc</div>
               </div>
-              <div class="stat-item" style="border-left: 1px solid rgba(39, 39, 42, 0.3);">
-                <div class="stat-label">0-60</div>
-                <div class="stat-value">3.2s</div>
+              <div class="spec-item" style="border-left: 1px solid var(--zinc-800);">
+                <div class="spec-label">Top Speed</div>
+                <div class="spec-value">186 mph</div>
               </div>
             </div>
-            <button class="card-btn">View Details</button>
+            <button class="view-btn">View Configuration</button>
           </div>
         </div>
-      </div>
-
-      <div style="margin-top: 3rem; text-align: center;">
-        <button class="btn btn-secondary btn-pill" style="padding: 0.5rem 1.5rem; font-size: 0.75rem;">View Full Collection</button>
-      </div>
-    </main>
-
-    <!-- Gallery Section -->
-    <section class="container" style="padding: 5rem 1.5rem; border-top: 1px solid var(--zinc-900);">
-      <div class="flex-col md-flex-row flex items-center justify-between" style="margin-bottom: 3rem; gap: 1rem;">
-        <div>
-          <h2 class="hero-title" style="font-size: 2rem; margin-bottom: 0.5rem;">Hyperbike Gallery</h2>
-          <p style="color: var(--zinc-500); font-size: 0.875rem;">Visualizing engineering perfection. High-resolution captures.</p>
-        </div>
-        <div class="flex gap-2">
-           <button class="filter-btn" style="border-radius: 9999px; padding: 0.5rem;"><iconify-icon icon="lucide:arrow-left" width="20"></iconify-icon></button>
-           <button class="filter-btn" style="border-radius: 9999px; padding: 0.5rem;"><iconify-icon icon="lucide:arrow-right" width="20"></iconify-icon></button>
-        </div>
-      </div>
-      
-      <div class="gallery-grid">
-         <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1000&auto=format&fit=crop"><div class="gallery-overlay"><iconify-icon icon="lucide:maximize" style="color: white; font-size: 1.5rem;"></iconify-icon></div></div>
-         <div class="gallery-item"><img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?q=80&w=1000&auto=format&fit=crop"><div class="gallery-overlay"><iconify-icon icon="lucide:maximize" style="color: white; font-size: 1.5rem;"></iconify-icon></div></div>
-         <div class="gallery-item"><img src="https://images.unsplash.com/photo-1449491023202-39bd3c94e0b5?q=80&w=1000&auto=format&fit=crop"><div class="gallery-overlay"><iconify-icon icon="lucide:maximize" style="color: white; font-size: 1.5rem;"></iconify-icon></div></div>
-         <div class="gallery-item"><img src="https://images.unsplash.com/photo-1609630875171-b1321337ee65?q=80&w=1000&auto=format&fit=crop"><div class="gallery-overlay"><iconify-icon icon="lucide:maximize" style="color: white; font-size: 1.5rem;"></iconify-icon></div></div>
       </div>
     </section>
 
-    <!-- Performance Section -->
-    <section style="background: rgba(24, 24, 27, 0.2); border-top: 1px solid var(--zinc-800); border-bottom: 1px solid var(--zinc-800); padding: 4rem 0;">
+    <!-- Gallery Section -->
+    <section class="gallery">
       <div class="container">
-        <div class="grid md-grid-cols-2" style="align-items: center; gap: 3rem;">
-          <div>
-            <h3 class="hero-title" style="font-size: 2rem; text-align: left;">Precision Engineering</h3>
-            <p style="font-size: 0.875rem; color: var(--zinc-400); margin-bottom: 1.5rem;">Every machine in our collection undergoes a rigorous multi-point inspection. We ensure every bolt is tightened and every system is calibrated to factory-spec perfection.</p>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
-              <li class="flex items-center gap-3" style="font-size: 0.875rem;">
-                <div style="width: 1.5rem; height: 1.5rem; background: rgba(99, 102, 241, 0.2); border-radius: 4px; display: flex; align-items: center; justify-center; color: var(--indigo-400);">
-                  <iconify-icon icon="lucide:zap" width="14" style="margin-left: 5px;"></iconify-icon>
-                </div>
-                Performance Optimized & Track Ready
-              </li>
-              <li class="flex items-center gap-3" style="font-size: 0.875rem;">
-                <div style="width: 1.5rem; height: 1.5rem; background: rgba(99, 102, 241, 0.2); border-radius: 4px; display: flex; align-items: center; justify-center; color: var(--indigo-400);">
-                  <iconify-icon icon="lucide:shield-check" width="14" style="margin-left: 5px;"></iconify-icon>
-                </div>
-                Comprehensive 150-Point Inspection
-              </li>
-              <li class="flex items-center gap-3" style="font-size: 0.875rem;">
-                <div style="width: 1.5rem; height: 1.5rem; background: rgba(99, 102, 241, 0.2); border-radius: 4px; display: flex; align-items: center; justify-center; color: var(--indigo-400);">
-                  <iconify-icon icon="lucide:award" width="14" style="margin-left: 5px;"></iconify-icon>
-                </div>
-                Platinum Certified Pre-Owned Program
-              </li>
-            </ul>
+        <div class="section-heading fade-in">
+          <p class="section-label">Media</p>
+          <h2 class="section-title">Hyperbike Gallery</h2>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-card fade-in" style="aspect-ratio: 1/1;">
+            <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1000&auto=format&fit=crop">
+            <div class="gallery-hover"><iconify-icon icon="lucide:plus" width="32" style="color: white;"></iconify-icon></div>
           </div>
-          <div class="bike-card" style="border-radius: 1rem;">
-             <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?q=80&w=2000&auto=format&fit=crop" style="width: 100%; height: 300px; object-fit: cover;">
+          <div class="gallery-card fade-in" style="aspect-ratio: 1/1; animation-delay: 0.1s;">
+            <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?q=80&w=1000&auto=format&fit=crop">
+            <div class="gallery-hover"><iconify-icon icon="lucide:plus" width="32" style="color: white;"></iconify-icon></div>
+          </div>
+          <div class="gallery-card fade-in" style="aspect-ratio: 1/1; animation-delay: 0.2s;">
+            <img src="https://images.unsplash.com/photo-1449491023202-39bd3c94e0b5?q=80&w=1000&auto=format&fit=crop">
+            <div class="gallery-hover"><iconify-icon icon="lucide:plus" width="32" style="color: white;"></iconify-icon></div>
+          </div>
+          <div class="gallery-card fade-in" style="aspect-ratio: 1/1; animation-delay: 0.3s;">
+            <img src="https://images.unsplash.com/photo-1609630875171-b1321337ee65?q=80&w=1000&auto=format&fit=crop">
+            <div class="gallery-hover"><iconify-icon icon="lucide:plus" width="32" style="color: white;"></iconify-icon></div>
           </div>
         </div>
       </div>
@@ -295,44 +208,46 @@
     <!-- Footer -->
     <footer>
       <div class="container">
-        <div class="footer-grid">
+        <div class="footer-top">
           <div>
-            <div class="flex items-center gap-2" style="margin-bottom: 1rem;">
-              <iconify-icon icon="lucide:bike" style="color: var(--zinc-600);"></iconify-icon>
-              <span class="logo-text" style="font-size: 1rem;">CORSA</span>
-            </div>
-            <p style="font-size: 0.75rem; color: var(--zinc-500); line-height: 1.6;">Premium motorcycle agency redefining the buying experience through technology and passion.</p>
+            <a href="#" class="logo">
+              <iconify-icon icon="lucide:bike" width="28"></iconify-icon>
+              <span>CORSA</span>
+            </a>
+            <p class="footer-desc">Redefining the high-performance motorcycle market through precision engineering and exclusive inventory.</p>
           </div>
-          <div>
-            <h4 class="footer-title">Platform</h4>
-            <ul class="footer-links">
+          <div class="footer-links">
+            <h4>Platform</h4>
+            <ul>
               <li><a href="#">Inventory</a></li>
               <li><a href="#">Sell Your Bike</a></li>
-              <li><a href="#">Valuation Tool</a></li>
+              <li><a href="#">Financing</a></li>
+              <li><a href="#">Telemetry</a></li>
             </ul>
           </div>
-          <div>
-            <h4 class="footer-title">Company</h4>
-            <ul class="footer-links">
-              <li><a href="#">About Us</a></li>
-              <li><a href="#">Careers</a></li>
-              <li><a href="#">Contact</a></li>
+          <div class="footer-links">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Track Days</a></li>
+              <li><a href="#">Service Portal</a></li>
+              <li><a href="#">FAQ</a></li>
             </ul>
           </div>
-          <div>
-            <h4 class="footer-title">Connect</h4>
+          <div class="footer-links">
+            <h4>Follow Us</h4>
             <div class="flex gap-4">
-              <a href="#" style="color: var(--zinc-500);"><iconify-icon icon="lucide:twitter" width="18"></iconify-icon></a>
-              <a href="#" style="color: var(--zinc-500);"><iconify-icon icon="lucide:instagram" width="18"></iconify-icon></a>
-              <a href="#" style="color: var(--zinc-500);"><iconify-icon icon="lucide:github" width="18"></iconify-icon></a>
+              <a href="#"><iconify-icon icon="lucide:instagram" width="20"></iconify-icon></a>
+              <a href="#"><iconify-icon icon="lucide:twitter" width="20"></iconify-icon></a>
+              <a href="#"><iconify-icon icon="lucide:youtube" width="20"></iconify-icon></a>
             </div>
           </div>
         </div>
         <div class="footer-bottom">
-          <p>© 2024 Corsa Agency Inc. All rights reserved.</p>
-          <div class="flex gap-6">
-            <a href="#" style="color: var(--zinc-600); text-decoration: none;">Privacy Policy</a>
-            <a href="#" style="color: var(--zinc-600); text-decoration: none;">Terms of Service</a>
+          <p>© 2024 Corsa Agency. No Limits, Powered by Corsa.</p>
+          <div class="flex gap-8">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
           </div>
         </div>
       </div>
